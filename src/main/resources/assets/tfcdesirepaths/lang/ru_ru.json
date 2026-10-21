@@ -1,0 +1,12 @@
+{
+  "tfcdesirepaths.config.general.enable_debug": "Отладочный лог",
+  "tfcdesirepaths.config.general.all_mobs": "Мобы протаптывают тропы",
+  "tfcdesirepaths.config.general.toggle_carts": "Телеги протаптывают тропы",
+  "tfcdesirepaths.config.general.toggle_rock_blocks": "Изнашивать камень",
+  "tfcdesirepaths.config.general.destroy_vegetation": "Вытаптывать растительность",
+  "tfcdesirepaths.config.general.toggle_dynamic_grass": "Свет меняет траву",
+  "tfcdesirepaths.config.general.player_speed_threshold": "Порог скорости игрока",
+  "tfcdesirepaths.config.general.mob_speed_threshold": "Порог скорости мобов",
+  "tfcdesirepaths.config.general.cart_speed_threshold": "Порог скорости телеги",
+  "tfcdesirepaths.config.general.cart_compact_factor": "Множитель уплотнения телеги"
+}

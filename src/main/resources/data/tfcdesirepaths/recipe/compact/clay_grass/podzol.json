@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:clay_grass/podzol"
+  ],
+  "result": "tfc:clay/podzol",
+  "chance": 150,
+  "chance_factor": 20
+}

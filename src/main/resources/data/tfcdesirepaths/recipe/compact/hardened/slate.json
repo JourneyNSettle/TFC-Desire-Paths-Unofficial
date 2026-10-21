@@ -1,0 +1,10 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:rock/raw/slate"
+  ],
+  "result": "tfc:rock/hardened/slate",
+  "chance": 1500,
+  "chance_factor": 800,
+  "rock": true
+}

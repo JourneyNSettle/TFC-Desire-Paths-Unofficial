@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:duff/podzol"
+  ],
+  "result": "tfc:dirt/podzol",
+  "chance": 150,
+  "chance_factor": 20
+}

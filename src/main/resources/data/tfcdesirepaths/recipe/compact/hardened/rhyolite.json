@@ -1,0 +1,10 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:rock/raw/rhyolite"
+  ],
+  "result": "tfc:rock/hardened/rhyolite",
+  "chance": 1500,
+  "chance_factor": 800,
+  "rock": true
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:dirt/oxisol"
+  ],
+  "result": "tfc:mud/oxisol",
+  "chance": 150,
+  "mud": true
+}

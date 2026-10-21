@@ -1,0 +1,10 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:rock/gravel/tuff"
+  ],
+  "result": "tfc:rock/cobble/tuff",
+  "chance": 1000,
+  "chance_factor": 400,
+  "rock": true
+}

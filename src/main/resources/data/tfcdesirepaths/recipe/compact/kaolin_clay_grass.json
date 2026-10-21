@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:kaolin_clay_grass"
+  ],
+  "result": "tfc:red_kaolin_clay",
+  "chance": 150,
+  "chance_factor": 20
+}

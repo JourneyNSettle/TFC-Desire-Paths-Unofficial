@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:clay_duff/entisol"
+  ],
+  "result": "tfc:clay/entisol",
+  "chance": 150,
+  "chance_factor": 20
+}

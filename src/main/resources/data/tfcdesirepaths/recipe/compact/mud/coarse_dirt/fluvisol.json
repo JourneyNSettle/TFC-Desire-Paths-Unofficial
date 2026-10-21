@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:coarse_dirt/fluvisol"
+  ],
+  "result": "tfc:mud/fluvisol",
+  "chance": 150,
+  "mud": true
+}

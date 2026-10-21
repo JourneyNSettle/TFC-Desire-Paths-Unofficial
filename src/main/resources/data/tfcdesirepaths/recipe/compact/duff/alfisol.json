@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:duff/alfisol"
+  ],
+  "result": "tfc:dirt/alfisol",
+  "chance": 150,
+  "chance_factor": 20
+}

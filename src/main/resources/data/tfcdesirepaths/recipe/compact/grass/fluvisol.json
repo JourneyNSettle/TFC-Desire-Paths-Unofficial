@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:grass/fluvisol"
+  ],
+  "result": "tfc:dirt/fluvisol",
+  "chance": 150,
+  "chance_factor": 20
+}

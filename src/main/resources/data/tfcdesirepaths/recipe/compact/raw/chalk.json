@@ -1,0 +1,10 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:rock/cobble/chalk"
+  ],
+  "result": "tfc:rock/raw/chalk",
+  "chance": 1200,
+  "chance_factor": 800,
+  "rock": true
+}

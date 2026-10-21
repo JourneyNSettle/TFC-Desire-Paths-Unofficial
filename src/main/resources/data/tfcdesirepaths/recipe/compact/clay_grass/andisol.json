@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:clay_grass/andisol"
+  ],
+  "result": "tfc:clay/andisol",
+  "chance": 150,
+  "chance_factor": 20
+}

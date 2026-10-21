@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:grass/aridisol"
+  ],
+  "result": "tfc:dirt/aridisol",
+  "chance": 150,
+  "chance_factor": 20
+}

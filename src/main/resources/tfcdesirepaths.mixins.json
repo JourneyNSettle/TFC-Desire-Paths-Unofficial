@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "tfcdesirepaths.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ConnectedGrassBlockMixin",
+    "ConnectedDuffBlockMixin",
+    "EntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

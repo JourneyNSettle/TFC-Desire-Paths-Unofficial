@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:clay_duff/mollisol"
+  ],
+  "result": "tfc:clay/mollisol",
+  "chance": 150,
+  "chance_factor": 20
+}

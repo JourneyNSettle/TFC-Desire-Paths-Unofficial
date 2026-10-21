@@ -1,0 +1,10 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:rock/cobble/dacite"
+  ],
+  "result": "tfc:rock/raw/dacite",
+  "chance": 1200,
+  "chance_factor": 800,
+  "rock": true
+}

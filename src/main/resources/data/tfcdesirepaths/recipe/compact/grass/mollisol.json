@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:grass/mollisol"
+  ],
+  "result": "tfc:dirt/mollisol",
+  "chance": 150,
+  "chance_factor": 20
+}

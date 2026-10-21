@@ -1,0 +1,10 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:rock/raw/limestone"
+  ],
+  "result": "tfc:rock/hardened/limestone",
+  "chance": 1500,
+  "chance_factor": 800,
+  "rock": true
+}

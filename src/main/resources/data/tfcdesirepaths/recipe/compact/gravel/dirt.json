@@ -1,0 +1,17 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:dirt/alfisol",
+    "tfc:dirt/andisol",
+    "tfc:dirt/aridisol",
+    "tfc:dirt/entisol",
+    "tfc:dirt/fluvisol",
+    "tfc:dirt/mollisol",
+    "tfc:dirt/oxisol",
+    "tfc:dirt/podzol"
+  ],
+  "result": "tfc:rock/gravel/granite",
+  "chance": 600,
+  "chance_factor": 400,
+  "use_local_rock": true
+}

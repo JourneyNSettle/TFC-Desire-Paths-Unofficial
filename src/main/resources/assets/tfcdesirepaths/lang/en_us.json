@@ -1,0 +1,12 @@
+{
+  "tfcdesirepaths.config.general.enable_debug": "Debug Logging",
+  "tfcdesirepaths.config.general.all_mobs": "Mobs Create Paths",
+  "tfcdesirepaths.config.general.toggle_carts": "Carts Create Paths",
+  "tfcdesirepaths.config.general.toggle_rock_blocks": "Wear Down Rock",
+  "tfcdesirepaths.config.general.destroy_vegetation": "Trample Vegetation",
+  "tfcdesirepaths.config.general.toggle_dynamic_grass": "Light Changes Grass",
+  "tfcdesirepaths.config.general.player_speed_threshold": "Player Speed Threshold",
+  "tfcdesirepaths.config.general.mob_speed_threshold": "Mob Speed Threshold",
+  "tfcdesirepaths.config.general.cart_speed_threshold": "Cart Speed Threshold",
+  "tfcdesirepaths.config.general.cart_compact_factor": "Cart Compaction Factor"
+}

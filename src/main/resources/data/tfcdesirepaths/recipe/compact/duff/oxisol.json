@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:duff/oxisol"
+  ],
+  "result": "tfc:dirt/oxisol",
+  "chance": 150,
+  "chance_factor": 20
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:clay_grass/oxisol"
+  ],
+  "result": "tfc:clay/oxisol",
+  "chance": 150,
+  "chance_factor": 20
+}

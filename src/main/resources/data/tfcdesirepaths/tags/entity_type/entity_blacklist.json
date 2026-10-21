@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bee",
+    {
+      "id": "firmalife:bee",
+      "required": false
+    },
+    "#tfc:water_ambient",
+    "tfc:penguin",
+    "tfc:frog",
+    "tfc:chicken",
+    "tfc:duck",
+    "tfc:quail",
+    "tfc:rabbit",
+    "tfc:fox",
+    "tfc:grouse",
+    "tfc:pheasant",
+    "tfc:turkey",
+    "tfc:peafowl",
+    "tfc:rat",
+    "tfc:cat",
+    "tfc:dog"
+  ]
+}

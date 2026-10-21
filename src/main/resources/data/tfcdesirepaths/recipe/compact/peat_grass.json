@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:peat_grass"
+  ],
+  "result": "tfc:peat",
+  "chance": 150,
+  "chance_factor": 20
+}

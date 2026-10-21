@@ -1,0 +1,573 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/bottom",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "snowy": false,
+        "degradation": 0
+      },
+      "apply": [
+        {
+          "model": "tfc:block/clay_grass/mollisol/top",
+          "x": 270,
+          "y": 90
+        },
+        {
+          "model": "tfc:block/clay_grass/mollisol/top",
+          "x": 270
+        },
+        {
+          "model": "tfc:block/clay_grass/mollisol/top",
+          "x": 270,
+          "y": 180
+        },
+        {
+          "model": "tfc:block/clay_grass/mollisol/top",
+          "x": 270,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "snowy": false,
+        "degradation": 1
+      },
+      "apply": [
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_1",
+          "x": 270,
+          "y": 90
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_1",
+          "x": 270
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_1",
+          "x": 270,
+          "y": 180
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_1",
+          "x": 270,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "snowy": false,
+        "degradation": 2
+      },
+      "apply": [
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_2",
+          "x": 270,
+          "y": 90
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_2",
+          "x": 270
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_2",
+          "x": 270,
+          "y": 180
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_2",
+          "x": 270,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "snowy": false,
+        "degradation": 3
+      },
+      "apply": [
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_3",
+          "x": 270,
+          "y": 90
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_3",
+          "x": 270
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_3",
+          "x": 270,
+          "y": 180
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_3",
+          "x": 270,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "snowy": false,
+        "degradation": 4
+      },
+      "apply": [
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_4",
+          "x": 270,
+          "y": 90
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_4",
+          "x": 270
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_4",
+          "x": 270,
+          "y": 180
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_4",
+          "x": 270,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "snowy": false,
+        "degradation": 5
+      },
+      "apply": [
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_5",
+          "x": 270,
+          "y": 90
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_5",
+          "x": 270
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_5",
+          "x": 270,
+          "y": 180
+        },
+        {
+          "model": "tfcdesirepaths:block/clay_grass/mollisol/top_5",
+          "x": 270,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "snowy": true
+      },
+      "apply": [
+        {
+          "model": "tfc:block/clay_grass/mollisol/snowy_top",
+          "x": 270,
+          "y": 90
+        },
+        {
+          "model": "tfc:block/clay_grass/mollisol/snowy_top",
+          "x": 270
+        },
+        {
+          "model": "tfc:block/clay_grass/mollisol/snowy_top",
+          "x": 270,
+          "y": 180
+        },
+        {
+          "model": "tfc:block/clay_grass/mollisol/snowy_top",
+          "x": 270,
+          "y": 270
+        }
+      ]
+    },
+    {
+      "when": {
+        "north": true,
+        "snowy": false,
+        "degradation": 0
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/top"
+      }
+    },
+    {
+      "when": {
+        "north": true,
+        "snowy": false,
+        "degradation": 1
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_1"
+      }
+    },
+    {
+      "when": {
+        "north": true,
+        "snowy": false,
+        "degradation": 2
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_2"
+      }
+    },
+    {
+      "when": {
+        "north": true,
+        "snowy": false,
+        "degradation": 3
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_3"
+      }
+    },
+    {
+      "when": {
+        "north": true,
+        "snowy": false,
+        "degradation": 4
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_4"
+      }
+    },
+    {
+      "when": {
+        "north": true,
+        "snowy": false,
+        "degradation": 5
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_5"
+      }
+    },
+    {
+      "when": {
+        "east": true,
+        "snowy": false,
+        "degradation": 0
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/top",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": true,
+        "snowy": false,
+        "degradation": 1
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": true,
+        "snowy": false,
+        "degradation": 2
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": true,
+        "snowy": false,
+        "degradation": 3
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": true,
+        "snowy": false,
+        "degradation": 4
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": true,
+        "snowy": false,
+        "degradation": 5
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": true,
+        "snowy": false,
+        "degradation": 0
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/top",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": true,
+        "snowy": false,
+        "degradation": 1
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": true,
+        "snowy": false,
+        "degradation": 2
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": true,
+        "snowy": false,
+        "degradation": 3
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": true,
+        "snowy": false,
+        "degradation": 4
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": true,
+        "snowy": false,
+        "degradation": 5
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": true,
+        "snowy": false,
+        "degradation": 0
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/top",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": true,
+        "snowy": false,
+        "degradation": 1
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": true,
+        "snowy": false,
+        "degradation": 2
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": true,
+        "snowy": false,
+        "degradation": 3
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": true,
+        "snowy": false,
+        "degradation": 4
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": true,
+        "snowy": false,
+        "degradation": 5
+      },
+      "apply": {
+        "model": "tfcdesirepaths:block/clay_grass/mollisol/top_5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": true,
+        "snowy": true
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/snowy_top"
+      }
+    },
+    {
+      "when": {
+        "east": true,
+        "snowy": true
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/snowy_top",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": true,
+        "snowy": true
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/snowy_top",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": true,
+        "snowy": true
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/snowy_top",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": false,
+        "snowy": false
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/side"
+      }
+    },
+    {
+      "when": {
+        "east": false,
+        "snowy": false
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": false,
+        "snowy": false
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": false,
+        "snowy": false
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/side",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "north": false,
+        "snowy": true
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/snowy_side"
+      }
+    },
+    {
+      "when": {
+        "east": false,
+        "snowy": true
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/snowy_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": false,
+        "snowy": true
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/snowy_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": false,
+        "snowy": true
+      },
+      "apply": {
+        "model": "tfc:block/clay_grass/mollisol/snowy_side",
+        "y": 270
+      }
+    }
+  ]
+}

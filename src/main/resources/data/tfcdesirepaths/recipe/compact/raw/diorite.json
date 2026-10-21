@@ -1,0 +1,10 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:rock/cobble/diorite"
+  ],
+  "result": "tfc:rock/raw/diorite",
+  "chance": 1200,
+  "chance_factor": 800,
+  "rock": true
+}

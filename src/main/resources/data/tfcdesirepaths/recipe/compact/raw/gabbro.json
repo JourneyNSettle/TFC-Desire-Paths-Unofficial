@@ -1,0 +1,10 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:rock/cobble/gabbro"
+  ],
+  "result": "tfc:rock/raw/gabbro",
+  "chance": 1200,
+  "chance_factor": 800,
+  "rock": true
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:coarse_dirt/aridisol"
+  ],
+  "result": "tfc:mud/aridisol",
+  "chance": 150,
+  "mud": true
+}

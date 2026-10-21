@@ -1,0 +1,10 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:rock/raw/schist"
+  ],
+  "result": "tfc:rock/hardened/schist",
+  "chance": 1500,
+  "chance_factor": 800,
+  "rock": true
+}

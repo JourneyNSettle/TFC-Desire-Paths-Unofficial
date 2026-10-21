@@ -1,0 +1,10 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:rock/cobble/schist"
+  ],
+  "result": "tfc:rock/raw/schist",
+  "chance": 1200,
+  "chance_factor": 800,
+  "rock": true
+}

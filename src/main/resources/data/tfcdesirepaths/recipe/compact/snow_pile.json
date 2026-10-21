@@ -1,0 +1,10 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:snow_pile"
+  ],
+  "result": "minecraft:air",
+  "chance": 60,
+  "chance_factor": 5,
+  "is_snow": true
+}

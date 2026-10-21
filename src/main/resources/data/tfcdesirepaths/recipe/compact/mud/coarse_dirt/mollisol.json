@@ -1,0 +1,9 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:coarse_dirt/mollisol"
+  ],
+  "result": "tfc:mud/mollisol",
+  "chance": 150,
+  "mud": true
+}

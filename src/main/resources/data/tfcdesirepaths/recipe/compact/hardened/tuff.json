@@ -1,0 +1,10 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:rock/raw/tuff"
+  ],
+  "result": "tfc:rock/hardened/tuff",
+  "chance": 1500,
+  "chance_factor": 800,
+  "rock": true
+}

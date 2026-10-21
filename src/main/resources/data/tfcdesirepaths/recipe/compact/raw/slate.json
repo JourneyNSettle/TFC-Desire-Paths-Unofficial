@@ -1,0 +1,10 @@
+{
+  "type": "tfcdesirepaths:compact",
+  "ingredient": [
+    "tfc:rock/cobble/slate"
+  ],
+  "result": "tfc:rock/raw/slate",
+  "chance": 1200,
+  "chance_factor": 800,
+  "rock": true
+}
