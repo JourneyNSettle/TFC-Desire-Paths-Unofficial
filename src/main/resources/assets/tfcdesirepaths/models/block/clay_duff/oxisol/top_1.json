@@ -1,8 +1,8 @@
 {
-  "parent": "tfcdesirepaths:block/grass_top",
+  "parent": "tfcdesirepaths:block/duff_top",
   "textures": {
     "texture": "tfc:block/clay/oxisol",
-    "overlay": "tfcdesirepaths:block/grass_1",
-    "particle": "tfcdesirepaths:block/grass_1"
+    "overlay": "tfcdesirepaths:block/duff_1",
+    "particle": "tfcdesirepaths:block/duff_1"
   }
 }

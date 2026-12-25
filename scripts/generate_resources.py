@@ -8,8 +8,10 @@ from __future__ import annotations
 
 import json
 import shutil
+import struct
 import sys
 import zipfile
+import zlib
 from pathlib import Path
 
 VARIANTS = (
@@ -65,6 +67,7 @@ def main() -> None:
         names = set(jar.namelist())
         generate(jar, names, resources)
     copy_textures(resources)
+    write_duff_overlays(jar_path, resources)
     print("generated desire paths resources")
 
 
@@ -76,6 +79,10 @@ def generate(jar: zipfile.ZipFile, names: set[str], resources: Path) -> None:
     write_json(
         resources / "assets" / "tfcdesirepaths" / "models" / "block" / "grass_top.json",
         grass_top_model(),
+    )
+    write_json(
+        resources / "assets" / "tfcdesirepaths" / "models" / "block" / "duff_top.json",
+        duff_top_model(),
     )
 
     soils = discover_soils(names)
@@ -113,15 +120,20 @@ def write_degraded_blockstate(jar: zipfile.ZipFile, resources: Path, block_id: s
     state = json.loads(jar.read(state_path))
     texture = top_texture(jar, state)
     model_prefix = block_id.split(":", 1)[1]
+    family = model_prefix.split("/", 1)[0]
+    duff = family in ("duff", "clay_duff")
+    parent = "tfcdesirepaths:block/duff_top" if duff else "tfcdesirepaths:block/grass_top"
+    overlay_name = "duff" if duff else "grass"
     for level in range(1, 6):
+        overlay = f"tfcdesirepaths:block/{overlay_name}_{level}"
         write_json(
             resources / "assets" / "tfcdesirepaths" / "models" / "block" / model_prefix / f"top_{level}.json",
             {
-                "parent": "tfcdesirepaths:block/grass_top",
+                "parent": parent,
                 "textures": {
                     "texture": texture,
-                    "overlay": f"tfcdesirepaths:block/grass_{level}",
-                    "particle": f"tfcdesirepaths:block/grass_{level}",
+                    "overlay": overlay,
+                    "particle": overlay,
                 },
             },
         )
@@ -379,6 +391,17 @@ def block_exists(names: set[str], block_id: str) -> bool:
 
 
 def grass_top_model() -> dict:
+    return overlay_model(tint=True)
+
+
+def duff_top_model() -> dict:
+    return overlay_model(tint=False)
+
+
+def overlay_model(tint: bool) -> dict:
+    overlay_face = {"uv": [0, 0, 16, 16], "texture": "#overlay", "cullface": "north"}
+    if tint:
+        overlay_face["tintindex"] = 1
     return {
         "parent": "block/block",
         "elements": [
@@ -390,7 +413,7 @@ def grass_top_model() -> dict:
             {
                 "from": [0, 0, 0],
                 "to": [16, 16, 0],
-                "faces": {"north": {"uv": [0, 0, 16, 16], "texture": "#overlay", "cullface": "north", "tintindex": 1}},
+                "faces": {"north": overlay_face},
             },
         ],
     }
@@ -406,6 +429,139 @@ def copy_textures(resources: Path) -> None:
             shutil.copyfile(source, destination)
         elif not destination.is_file():
             raise SystemExit(f"missing overlay texture {source}")
+
+
+def write_duff_overlays(jar_path: Path, resources: Path) -> None:
+    """Paint the grass wear masks with TFC duff colors. Duff has no grass tint."""
+    target = resources / "assets" / "tfcdesirepaths" / "textures" / "block"
+    with zipfile.ZipFile(jar_path) as jar:
+        duff = read_png_rgba(jar.read("assets/tfc/textures/block/duff_top.png"))
+    if len(duff) != 16 or len(duff[0]) != 16:
+        raise SystemExit("TFC duff_top.png is not 16x16")
+    for level in range(1, 6):
+        mask = read_png_rgba((target / f"grass_{level}.png").read_bytes())
+        overlay = []
+        for y in range(16):
+            row = []
+            for x in range(16):
+                if mask[y][x][3] > 0:
+                    red, green, blue, _alpha = duff[y][x]
+                    row.append((red, green, blue, 255))
+                else:
+                    row.append((0, 0, 0, 0))
+            overlay.append(row)
+        (target / f"duff_{level}.png").write_bytes(write_png_rgba(overlay))
+
+
+def read_png_rgba(data: bytes) -> list[list[tuple[int, int, int, int]]]:
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise SystemExit("not a PNG")
+    pos = 8
+    width = height = bit_depth = color_type = None
+    palette = b""
+    transparency = b""
+    compressed = b""
+    while pos < len(data):
+        length = struct.unpack(">I", data[pos : pos + 4])[0]
+        kind = data[pos + 4 : pos + 8]
+        chunk = data[pos + 8 : pos + 8 + length]
+        pos += 12 + length
+        if kind == b"IHDR":
+            width, height, bit_depth, color_type, _comp, _filt, interlace = struct.unpack(">IIBBBBB", chunk)
+            if interlace != 0:
+                raise SystemExit("interlaced PNG is not supported")
+        elif kind == b"PLTE":
+            palette = chunk
+        elif kind == b"tRNS":
+            transparency = chunk
+        elif kind == b"IDAT":
+            compressed += chunk
+        elif kind == b"IEND":
+            break
+    raw = zlib.decompress(compressed)
+    if color_type == 6 and bit_depth == 8:
+        rows = unfilter(raw, width, height, 4)
+        return [[tuple(row[x * 4 : x * 4 + 4]) for x in range(width)] for row in rows]
+    if color_type == 2 and bit_depth == 8:
+        rows = unfilter(raw, width, height, 3)
+        return [[(row[x * 3], row[x * 3 + 1], row[x * 3 + 2], 255) for x in range(width)] for row in rows]
+    if color_type == 3 and bit_depth == 4:
+        rows = unfilter(raw, width, height, 1, packed_bits=4)
+        pixels = []
+        for row in rows:
+            line = []
+            for x in range(width):
+                packed = row[x // 2]
+                index = packed >> 4 if x % 2 == 0 else packed & 0x0F
+                red, green, blue = palette[index * 3 : index * 3 + 3]
+                alpha = transparency[index] if index < len(transparency) else 255
+                line.append((red, green, blue, alpha))
+            pixels.append(line)
+        return pixels
+    raise SystemExit(f"unsupported PNG format depth={bit_depth} color={color_type}")
+
+
+def unfilter(raw: bytes, width: int, height: int, bpp: int, packed_bits: int = 8) -> list[bytes]:
+    stride = (width * packed_bits + 7) // 8 if packed_bits < 8 else width * bpp
+    filter_bpp = 1 if packed_bits < 8 else bpp
+    rows = []
+    offset = 0
+    previous = bytes(stride)
+    for _y in range(height):
+        filter_type = raw[offset]
+        offset += 1
+        row = bytearray(raw[offset : offset + stride])
+        offset += stride
+        if filter_type == 1:
+            for x in range(stride):
+                left = row[x - filter_bpp] if x >= filter_bpp else 0
+                row[x] = (row[x] + left) & 255
+        elif filter_type == 2:
+            for x in range(stride):
+                row[x] = (row[x] + previous[x]) & 255
+        elif filter_type == 3:
+            for x in range(stride):
+                left = row[x - filter_bpp] if x >= filter_bpp else 0
+                row[x] = (row[x] + ((left + previous[x]) // 2)) & 255
+        elif filter_type == 4:
+            for x in range(stride):
+                left = row[x - filter_bpp] if x >= filter_bpp else 0
+                up = previous[x]
+                up_left = previous[x - filter_bpp] if x >= filter_bpp else 0
+                row[x] = (row[x] + paeth(left, up, up_left)) & 255
+        elif filter_type != 0:
+            raise SystemExit(f"unsupported PNG filter {filter_type}")
+        previous = bytes(row)
+        rows.append(previous)
+    return rows
+
+
+def paeth(left: int, up: int, up_left: int) -> int:
+    estimate = left + up - up_left
+    dist_left = abs(estimate - left)
+    dist_up = abs(estimate - up)
+    dist_up_left = abs(estimate - up_left)
+    if dist_left <= dist_up and dist_left <= dist_up_left:
+        return left
+    if dist_up <= dist_up_left:
+        return up
+    return up_left
+
+
+def write_png_rgba(pixels: list[list[tuple[int, int, int, int]]]) -> bytes:
+    height = len(pixels)
+    width = len(pixels[0])
+    raw = bytearray()
+    for row in pixels:
+        raw.append(0)
+        for red, green, blue, alpha in row:
+            raw.extend((red, green, blue, alpha))
+
+    def chunk(kind: bytes, body: bytes) -> bytes:
+        return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body) & 0xFFFFFFFF)
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b"")
 
 
 def clear(path: Path) -> None:
