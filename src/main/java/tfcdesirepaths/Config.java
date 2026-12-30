@@ -30,7 +30,7 @@ public final class Config {
         .translation("tfcdesirepaths.config.general.toggle_rock_blocks")
         .define("toggleRockBlocks", true);
     public static final ModConfigSpec.BooleanValue DESTROY_VEGETATION = BUILDER
-        .comment("When enabled, vegetation such as tall grass or loose rocks is destroyed.")
+        .comment("When enabled, vegetation such as tall grass is destroyed. Placed items and groundcover stay on the block.")
         .translation("tfcdesirepaths.config.general.destroy_vegetation")
         .define("destroyVegetation", true);
     public static final ModConfigSpec.BooleanValue TOGGLE_DYNAMIC_GRASS = BUILDER

@@ -154,9 +154,11 @@ public final class PathEvent {
         for (int y = 0; y <= height; y++) {
             BlockPos above = pos.above(1 + y);
             Block block = level.getBlockState(above).getBlock();
+            // Placed items and groundcover stay lying on the path. Breaking them would drop the stacks.
+            if (block instanceof PlacedItemBlock || block instanceof GroundcoverBlock) {
+                continue;
+            }
             boolean replaceable = block instanceof BushBlock
-                || block instanceof GroundcoverBlock
-                || block instanceof PlacedItemBlock
                 || Helpers.isBlock(block, TFCTags.Blocks.SINGLE_BLOCK_REPLACEABLE)
                 || Helpers.isBlock(block, DPTags.Blocks.TRAMPLE_WHITELIST);
             if (replaceable && !Helpers.isBlock(block, DPTags.Blocks.TRAMPLE_BLACKLIST)) {
